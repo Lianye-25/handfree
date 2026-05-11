@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>HANDSFREE — 手势控制</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+    <!-- 顶部状态栏 -->
+    <header id="top-bar">
+        <div class="status-row">
+            <span id="status-dot" class="dot disconnected"></span>
+            <span id="status-text">未连接</span>
+        </div>
+        <div id="fps-display">-- fps</div>
+    </header>
+
+    <!-- 摄像头区域 -->
+    <main id="camera-area">
+        <video id="video" playsinline autoplay muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="placeholder">
+            <div class="placeholder-icon">👋</div>
+            <p>点击下方按钮开启摄像头</p>
+        </div>
+    </main>
+
+    <!-- 手势识别结果 -->
+    <section id="gesture-result">
+        <div id="gesture-icon">--</div>
+        <div id="gesture-label">等待手势...</div>
+        <div id="gesture-action"></div>
+    </section>
+
+    <!-- 通讯录管理面板 -->
+    <section id="contacts-panel" style="display:none">
+        <div class="contacts-tabs">
+            <button class="contacts-tab active" data-dir="up">⬆️ 上级</button>
+            <button class="contacts-tab" data-dir="down">⬇️ 下属</button>
+            <button class="contacts-tab" data-dir="left">⬅️ Agent</button>
+            <button class="contacts-tab" data-dir="right">➡️ Agent</button>
+        </div>
+        <div class="contacts-list" id="contacts-list"></div>
+        <div class="contacts-add-row">
+            <input type="text" id="contacts-new-name" class="contacts-input-name" placeholder="名称">
+            <input type="text" id="contacts-new-channel" class="contacts-input-channel" placeholder="渠道(微信/邮箱)">
+            <input type="text" id="contacts-new-address" class="contacts-input-address" placeholder="地址">
+            <button id="btn-contacts-add" class="contacts-btn-add">+添加</button>
+        </div>
+        <div class="contacts-footer">
+            <button id="btn-contacts-export" class="contacts-btn-aux">导出</button>
+            <button id="btn-contacts-import" class="contacts-btn-aux">导入</button>
+            <input type="file" id="contacts-import-file" accept=".json" style="display:none">
+        </div>
+    </section>
+
+    <!-- 调试面板 -->
+    <section id="debug-panel"></section>
+
+    <!-- 事件日志 -->
+    <section id="event-log">
+        <span class="log-empty">等待手势触发...</span>
+    </section>
+
+    <!-- 控制面板 -->
+    <footer id="control-panel">
+        <div class="server-row">
+            <input type="text" id="server-addr" placeholder="192.168.x.x:9876" spellcheck="false">
+            <button id="btn-auto-discover" title="自动发现" disabled>🔍</button>
+        </div>
+        <div class="btn-row">
+            <button id="btn-connect" class="primary">连接PC</button>
+            <button id="btn-camera">开启摄像头</button>
+            <button id="btn-screenshot" disabled>📷 截图</button>
+            <button id="btn-voice">🎤 语音</button>
+            <button id="btn-test-mode">🧪 测试</button>
+        </div>
+        <div id="voice-result"></div>
+        <div id="confirm-bar" style="display:none">
+            <span id="btn-confirm-text" class="confirm-text"></span>
+            <button id="btn-confirm-ok" class="confirm-ok">✓ 确认输入</button>
+            <button id="btn-confirm-cancel" class="confirm-cancel">✗ 取消</button>
+        </div>
+        <!-- 待发内容区 -->
+        <div class="pending-row">
+            <input type="text" id="pending-content" class="pending-input" placeholder="输入要发送的内容..." spellcheck="false">
+            <button id="btn-toggle-contacts" class="btn-contacts-toggle" title="通讯录">📇</button>
+        </div>
+    </footer>
+
+    <script src="/gesture.js"></script>
+    <script src="/voice.js"></script>
+    <script src="/feedback.js"></script>
+    <script src="/contacts.js"></script>
+    <script src="/hub.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>

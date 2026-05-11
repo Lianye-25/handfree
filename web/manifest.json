@@ -1,0 +1,11 @@
+{
+  "name": "HANDSFREE",
+  "short_name": "HANDSFREE",
+  "description": "视觉手势控制系统",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": []
+}
